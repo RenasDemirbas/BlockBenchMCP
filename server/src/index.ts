@@ -8,7 +8,7 @@ import { registerTools, syncExternalTools } from './tools';
 
 const server = new McpServer({
   name: 'blockbench',
-  version: '1.11.1.1',
+  version: '1.11.2',
 }, {
   instructions: [
     'Blockbench modeling conventions (Minecraft-style):',

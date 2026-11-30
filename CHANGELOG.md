@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.11.2 — OpenCode
+
+- Tool schemas no longer contain JSON-pointer `$ref` entries (`add_cubes`, `update_elements`,
+  `uv` reused one per-face schema). Some clients and model providers, such as OpenCode with
+  Gemini, rejected them and failed to load the tools.
+- README: OpenCode setup (`"mcp"` in `opencode.json`, `"type": "local"`, `command` as one array).
+- `paint_texture`: an ellipse `radius` on a targeted face is scaled to the face like its centre;
+  a normalized radius such as 0.2 used to be clamped to half a pixel and drew nothing.
+
 ## 1.11.1.1 — Hytale models
 
 - Hytale support through the official Hytale Models plugin: `create_project` takes
