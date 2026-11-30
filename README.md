@@ -117,6 +117,19 @@ claude mcp add --scope user blockbench -- node /path/to/mcp-server.js
 }
 ```
 
+```jsonc
+// OpenCode: "mcp" in ~/.config/opencode/opencode.json (or opencode.json in the project).
+// Not "mcpServers": "command" is one array holding the program and its arguments, and "env" is "environment".
+"mcp": {
+  "blockbench": {
+    "type": "local",
+    "command": ["node", "/path/to/mcp-server.js"],
+    "enabled": true,
+    "environment": { "BB_BRIDGE_PORT": "8188" }
+  }
+}
+```
+
 **4. Check it.** With Blockbench open, ask for *"the Blockbench status"*. `get_status` should report a
 connected Blockbench and plugin version.
 

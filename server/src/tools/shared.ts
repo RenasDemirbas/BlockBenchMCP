@@ -15,7 +15,9 @@ export const destructive = { readOnlyHint: false, destructiveHint: true, openWor
 export const faceKeys = ['north', 'south', 'east', 'west', 'up', 'down'] as const;
 // Cube face directions, or mesh face keys — a direction on a mesh picks the faces pointing that way.
 export const anyFace = () => z.string().describe('Cube: north/south/east/west/up/down. Mesh: a face key from get_element, or a direction name (= every face whose normal points mostly that way)');
-export const cubeFaceSchema = z.object({
+// A factory, not a shared instance: a reused zod object is emitted as a JSON-pointer "$ref",
+// which several MCP clients and model providers (OpenCode with Gemini, among others) reject.
+export const cubeFaceSchema = () => z.object({
   uv: z.array(z.number()).length(4).optional().describe('Face UV rect [x1, y1, x2, y2] in UV units (0..texture UV size). Swap x1/x2 to mirror.'),
   rotation: z.number().optional().describe('UV rotation: 0, 90, 180 or 270'),
   texture: z.string().nullable().optional().describe('Texture name/uuid, or null to hide this face'),
@@ -24,9 +26,9 @@ export const cubeFaceSchema = z.object({
   enabled: z.boolean().optional(),
 }).describe('Per-face settings');
 export const facesSchema = z.object({
-  north: cubeFaceSchema.optional(), south: cubeFaceSchema.optional(),
-  east: cubeFaceSchema.optional(), west: cubeFaceSchema.optional(),
-  up: cubeFaceSchema.optional(), down: cubeFaceSchema.optional(),
+  north: cubeFaceSchema().optional(), south: cubeFaceSchema().optional(),
+  east: cubeFaceSchema().optional(), west: cubeFaceSchema().optional(),
+  up: cubeFaceSchema().optional(), down: cubeFaceSchema().optional(),
 }).describe('Per-face UV/texture settings, keys: north south east west up down');
 
 export const cameraSchema = z.object({
